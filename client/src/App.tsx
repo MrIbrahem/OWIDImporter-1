@@ -131,16 +131,6 @@ export default function App() {
             <Toolbar />
             <Box sx={{ overflow: 'auto' }}>
                 <List>
-                {LIST_ITEMS.map(item => (
-                  <ListItem key={item.id} disablePadding>
-                  <ListItemButton onClick={() => setTab(item.id)} selected={item.taskType === selectedTaskType}>
-                    <ListItemIcon>
-                    {item.icon}
-                    </ListItemIcon>
-                    <ListItemText primary={item.title} />
-                  </ListItemButton>
-                  </ListItem>
-                ))}
                 <ListItem disablePadding>
                   <ListItemButton
                   component="a"
@@ -151,6 +141,16 @@ export default function App() {
                   <ListItemText primary="Restart Tool" />
                   </ListItemButton>
                 </ListItem>
+                {LIST_ITEMS.map(item => (
+                  <ListItem key={item.id} disablePadding>
+                  <ListItemButton onClick={() => setTab(item.id)} selected={item.taskType === selectedTaskType}>
+                    <ListItemIcon>
+                    {item.icon}
+                    </ListItemIcon>
+                    <ListItemText primary={item.title} />
+                  </ListItemButton>
+                  </ListItem>
+                ))}
                 <ListItem disablePadding>
                   <ListItemButton onClick={onLogout}>
                   <ListItemIcon>
