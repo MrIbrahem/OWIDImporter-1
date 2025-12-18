@@ -130,26 +130,36 @@ export default function App() {
           >
             <Toolbar />
             <Box sx={{ overflow: 'auto' }}>
-              <List>
+                <List>
+                <ListItem disablePadding>
+                  <ListItemButton
+                  component="a"
+                  href="https://github.com/Mdwiki-TD/OWIDImporter-restart/actions/workflows/restart.yaml"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >
+                  <ListItemText primary="Restart Tool" />
+                  </ListItemButton>
+                </ListItem>
                 {LIST_ITEMS.map(item => (
                   <ListItem key={item.id} disablePadding>
-                    <ListItemButton onClick={() => setTab(item.id)} selected={item.taskType === selectedTaskType}>
-                      <ListItemIcon>
-                        {item.icon}
-                      </ListItemIcon>
-                      <ListItemText primary={item.title} />
-                    </ListItemButton>
+                  <ListItemButton onClick={() => setTab(item.id)} selected={item.taskType === selectedTaskType}>
+                    <ListItemIcon>
+                    {item.icon}
+                    </ListItemIcon>
+                    <ListItemText primary={item.title} />
+                  </ListItemButton>
                   </ListItem>
                 ))}
                 <ListItem disablePadding>
                   <ListItemButton onClick={onLogout}>
-                    <ListItemIcon>
-                      <Logout sx={{ transform: "rotate(180deg)" }} />
-                    </ListItemIcon>
-                    <ListItemText primary={"Logout"} secondary={username} />
+                  <ListItemIcon>
+                    <Logout sx={{ transform: "rotate(180deg)" }} />
+                  </ListItemIcon>
+                  <ListItemText primary={"Logout"} secondary={username} />
                   </ListItemButton>
                 </ListItem>
-              </List>
+                </List>
             </Box>
           </Drawer>
           <Box component="main" sx={{ flexGrow: 1, p: 3 }}>
